@@ -1,8 +1,8 @@
 import '/flutter_flow/flutter_flow_util.dart';
-import 'home_page_widget.dart' show HomePageWidget;
+import 'signup_page_widget.dart' show SignupPageWidget;
 import 'package:flutter/material.dart';
 
-class HomePageModel extends FlutterFlowModel<HomePageWidget> {
+class SignupPageModel extends FlutterFlowModel<SignupPageWidget> {
   @override
   void initState(BuildContext context) {}
 
