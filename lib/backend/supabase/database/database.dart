@@ -5,10 +5,4 @@ export '../supabase.dart';
 export 'row.dart';
 export 'table.dart';
 
-export 'tables/delivery.dart';
-export 'tables/order.dart';
-export 'tables/order_item.dart';
-export 'tables/payment.dart';
-export 'tables/product.dart';
-export 'tables/store_partner.dart';
 export 'tables/user_profile.dart';

@@ -2,28 +2,30 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'signup_page_model.dart';
-export 'signup_page_model.dart';
+import 'forgotpassword_model.dart';
+export 'forgotpassword_model.dart';
 
-class SignupPageWidget extends StatefulWidget {
-  const SignupPageWidget({super.key});
+class ForgotpasswordWidget extends StatefulWidget {
+  const ForgotpasswordWidget({super.key});
 
-  static String routeName = 'SignupPage';
-  static String routePath = '/signupPage';
+  static String routeName = 'forgotpassword';
+  static String routePath = '/forgotpassword';
 
   @override
-  State<SignupPageWidget> createState() => _SignupPageWidgetState();
+  State<ForgotpasswordWidget> createState() => _ForgotpasswordWidgetState();
 }
 
-class _SignupPageWidgetState extends State<SignupPageWidget> {
-  late SignupPageModel _model;
+class _ForgotpasswordWidgetState extends State<ForgotpasswordWidget> {
+  late ForgotpasswordModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => SignupPageModel());
+    _model = createModel(context, () => ForgotpasswordModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -49,7 +51,7 @@ class _SignupPageWidgetState extends State<SignupPageWidget> {
           title: Text(
             'Page Title',
             style: FlutterFlowTheme.of(context).headlineMedium.override(
-                  font: GoogleFonts.interTight(
+                  font: GoogleFonts.inter(
                     fontWeight:
                         FlutterFlowTheme.of(context).headlineMedium.fontWeight,
                     fontStyle:

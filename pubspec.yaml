@@ -1,5 +1,7 @@
 name: grocer_now
-description: A new Flutter project.
+description: >
+  An on-demand grocery delivery mobile app connecting users with fresh, 
+  locally sourced produce at affordable prices. 
 
 # The following line prevents the package from being accidentally published to
 # pub.dev using `pub publish`. This is preferred for private packages.
@@ -34,6 +36,7 @@ dependencies:
   cached_network_image_platform_interface: 4.1.1
   cached_network_image_web: 1.3.1
   collection: 1.19.1
+  easy_debounce: 2.0.1
   flutter_animate: 4.5.0
   flutter_cache_manager: 3.4.1
   font_awesome_flutter: 10.7.0
@@ -41,6 +44,11 @@ dependencies:
   functions_client: 2.4.2
   go_router: 12.1.3
   google_fonts: 6.3.3
+  google_sign_in: 6.3.0
+  google_sign_in_android: 6.2.1
+  google_sign_in_ios: 5.9.0
+  google_sign_in_platform_interface: 2.5.0
+  google_sign_in_web: 0.12.4+4
   gotrue: 2.12.0
   hive: 2.2.3
   intl: 0.20.2
@@ -55,6 +63,7 @@ dependencies:
   postgrest: 2.4.2
   provider: 6.1.5
   realtime_client: 2.5.0
+  rxdart: 0.27.7
   shared_preferences: 2.5.3
   shared_preferences_android: 2.4.10
   shared_preferences_foundation: 2.5.4

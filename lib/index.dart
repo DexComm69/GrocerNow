@@ -1,3 +1,6 @@
 // Export pages
-export '/pages/login_page/login_page_widget.dart' show LoginPageWidget;
-export '/pages/signup_page/signup_page_widget.dart' show SignupPageWidget;
+export '/pages/login/login_widget.dart' show LoginWidget;
+export '/pages/forgotpassword/forgotpassword_widget.dart'
+    show ForgotpasswordWidget;
+export '/pages/signup/signup_widget.dart' show SignupWidget;
+export '/pages/onboarding/onboarding_widget.dart' show OnboardingWidget;
