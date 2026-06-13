@@ -76,13 +76,13 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
       errorBuilder: (context, state) =>
-          appStateNotifier.loggedIn ? OnboardingWidget() : LoginWidget(),
+          appStateNotifier.loggedIn ? LoadingWidget() : WelcomeWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
           builder: (context, _) =>
-              appStateNotifier.loggedIn ? OnboardingWidget() : LoginWidget(),
+              appStateNotifier.loggedIn ? LoadingWidget() : WelcomeWidget(),
         ),
         FFRoute(
           name: LoginWidget.routeName,
@@ -90,19 +90,39 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => LoginWidget(),
         ),
         FFRoute(
-          name: ForgotpasswordWidget.routeName,
-          path: ForgotpasswordWidget.routePath,
-          builder: (context, params) => ForgotpasswordWidget(),
-        ),
-        FFRoute(
           name: SignupWidget.routeName,
           path: SignupWidget.routePath,
           builder: (context, params) => SignupWidget(),
         ),
         FFRoute(
+          name: ForgotpasswordWidget.routeName,
+          path: ForgotpasswordWidget.routePath,
+          builder: (context, params) => ForgotpasswordWidget(),
+        ),
+        FFRoute(
+          name: ChangepasswordWidget.routeName,
+          path: ChangepasswordWidget.routePath,
+          builder: (context, params) => ChangepasswordWidget(),
+        ),
+        FFRoute(
           name: OnboardingWidget.routeName,
           path: OnboardingWidget.routePath,
           builder: (context, params) => OnboardingWidget(),
+        ),
+        FFRoute(
+          name: HomeWidget.routeName,
+          path: HomeWidget.routePath,
+          builder: (context, params) => HomeWidget(),
+        ),
+        FFRoute(
+          name: LoadingWidget.routeName,
+          path: LoadingWidget.routePath,
+          builder: (context, params) => LoadingWidget(),
+        ),
+        FFRoute(
+          name: WelcomeWidget.routeName,
+          path: WelcomeWidget.routePath,
+          builder: (context, params) => WelcomeWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -271,7 +291,7 @@ class FFRoute {
 
           if (requireAuth && !appStateNotifier.loggedIn) {
             appStateNotifier.setRedirectLocationIfUnset(state.uri.toString());
-            return '/login';
+            return '/welcome';
           }
           return null;
         },
