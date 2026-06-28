@@ -50,8 +50,11 @@ class _WelcomeWidgetState extends State<WelcomeWidget> {
         body: Align(
           alignment: AlignmentDirectional(0.0, 0.0),
           child: Container(
-            width: 400.0,
+            width: double.infinity,
             height: double.infinity,
+            constraints: BoxConstraints(
+              maxWidth: 400.0,
+            ),
             decoration: BoxDecoration(),
             child: Padding(
               padding: EdgeInsetsDirectional.fromSTEB(0.0, 100.0, 0.0, 100.0),

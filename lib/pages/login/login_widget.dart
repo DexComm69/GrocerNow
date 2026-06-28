@@ -1,4 +1,5 @@
 import '/auth/supabase_auth/auth_util.dart';
+import '/backend/supabase/supabase.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -59,8 +60,11 @@ class _LoginWidgetState extends State<LoginWidget> {
         body: Align(
           alignment: AlignmentDirectional(0.0, 0.0),
           child: Container(
-            width: 400.0,
+            width: double.infinity,
             height: double.infinity,
+            constraints: BoxConstraints(
+              maxWidth: 400.0,
+            ),
             decoration: BoxDecoration(),
             child: Column(
               mainAxisSize: MainAxisSize.max,
@@ -88,7 +92,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Welcome Back 👋',
+                                    'Welcome Back!',
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -483,8 +487,25 @@ class _LoginWidgetState extends State<LoginWidget> {
                             return;
                           }
 
-                          context.goNamedAuth(
-                              LoadingWidget.routeName, context.mounted);
+                          _model.userProfile =
+                              await UserProfileTable().queryRows(
+                            queryFn: (q) => q.eqOrNull(
+                              'user_id',
+                              currentUserUid,
+                            ),
+                          );
+                          if (_model.userProfile
+                                  ?.elementAtOrNull(0)
+                                  ?.userRole ==
+                              'admin') {
+                            context.goNamedAuth(
+                                HomeWidget.routeName, context.mounted);
+                          } else {
+                            context.goNamedAuth(
+                                HomeWidget.routeName, context.mounted);
+                          }
+
+                          safeSetState(() {});
                         },
                         text: 'Sign in',
                         options: FFButtonOptions(
@@ -578,9 +599,25 @@ class _LoginWidgetState extends State<LoginWidget> {
                           if (user == null) {
                             return;
                           }
+                          _model.googleUserProfile =
+                              await UserProfileTable().queryRows(
+                            queryFn: (q) => q.eqOrNull(
+                              'user_id',
+                              currentUserUid,
+                            ),
+                          );
+                          if (_model.googleUserProfile
+                                  ?.elementAtOrNull(0)
+                                  ?.userRole ==
+                              'admin') {
+                            context.goNamedAuth(
+                                HomeWidget.routeName, context.mounted);
+                          } else {
+                            context.goNamedAuth(
+                                HomeWidget.routeName, context.mounted);
+                          }
 
-                          context.goNamedAuth(
-                              LoadingWidget.routeName, context.mounted);
+                          safeSetState(() {});
                         },
                         text: 'Continue with Google',
                         icon: FaIcon(

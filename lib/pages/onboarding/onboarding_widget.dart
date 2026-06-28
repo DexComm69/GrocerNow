@@ -60,7 +60,10 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
           child: Align(
             alignment: AlignmentDirectional(0.0, 0.0),
             child: Container(
-              width: 400.0,
+              width: double.infinity,
+              constraints: BoxConstraints(
+                maxWidth: 400.0,
+              ),
               decoration: BoxDecoration(),
               child: Padding(
                 padding: EdgeInsets.all(24.0),
@@ -75,33 +78,16 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                         mainAxisSize: MainAxisSize.max,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              shape: BoxShape.rectangle,
-                            ),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.max,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Before You Start..',
-                                  style: FlutterFlowTheme.of(context)
-                                      .headlineSmall
-                                      .override(
-                                        font: GoogleFonts.inter(
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .headlineSmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .headlineSmall
-                                                  .fontStyle,
-                                        ),
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        fontSize: 30.0,
-                                        letterSpacing: 0.0,
+                          Column(
+                            mainAxisSize: MainAxisSize.max,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Before You Start..',
+                                style: FlutterFlowTheme.of(context)
+                                    .headlineSmall
+                                    .override(
+                                      font: GoogleFonts.inter(
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .headlineSmall
                                             .fontWeight,
@@ -109,28 +95,37 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                                             .headlineSmall
                                             .fontStyle,
                                       ),
-                                ),
-                                Text(
-                                  'We need a few details first..',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .override(
-                                        font: GoogleFonts.inter(
-                                          fontWeight: FontWeight.w500,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontStyle,
-                                        ),
-                                        letterSpacing: 0.0,
+                                      color: FlutterFlowTheme.of(context)
+                                          .primaryText,
+                                      fontSize: 30.0,
+                                      letterSpacing: 0.0,
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .headlineSmall
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .headlineSmall
+                                          .fontStyle,
+                                    ),
+                              ),
+                              Text(
+                                'We need a few details first..',
+                                style: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .override(
+                                      font: GoogleFonts.inter(
                                         fontWeight: FontWeight.w500,
                                         fontStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .fontStyle,
                                       ),
-                                ),
-                              ],
-                            ),
+                                      letterSpacing: 0.0,
+                                      fontWeight: FontWeight.w500,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .fontStyle,
+                                    ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
@@ -197,7 +192,7 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                             content: Text(
                               'Profile image successfully set!',
                               style: TextStyle(
-                                color: FlutterFlowTheme.of(context).primaryText,
+                                color: FlutterFlowTheme.of(context).primary,
                               ),
                             ),
                             duration: Duration(milliseconds: 4000),
@@ -206,107 +201,44 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                           ),
                         );
                       },
-                      child: Stack(
-                        alignment: AlignmentDirectional(1.0, 1.0),
-                        children: [
-                          Container(
-                            width: 100.0,
-                            height: 100.0,
-                            decoration: BoxDecoration(
-                              color: FlutterFlowTheme.of(context)
-                                  .secondaryBackground,
-                              borderRadius: BorderRadius.circular(68.0),
-                              shape: BoxShape.rectangle,
-                              border: Border.all(
-                                color:
-                                    FlutterFlowTheme.of(context).secondaryText,
+                      child: Container(
+                        decoration: BoxDecoration(),
+                        child: Stack(
+                          alignment: AlignmentDirectional(1.0, 1.0),
+                          children: [
+                            Container(
+                              width: 100.0,
+                              height: 100.0,
+                              decoration: BoxDecoration(
+                                color: FlutterFlowTheme.of(context)
+                                    .secondaryBackground,
+                                borderRadius: BorderRadius.circular(68.0),
+                                shape: BoxShape.rectangle,
+                                border: Border.all(
+                                  color: FlutterFlowTheme.of(context)
+                                      .secondaryText,
+                                ),
                               ),
                             ),
-                          ),
-                          FlutterFlowIconButton(
-                            borderColor:
-                                FlutterFlowTheme.of(context).secondaryText,
-                            borderRadius: 68.0,
-                            buttonSize: 40.0,
-                            fillColor:
-                                FlutterFlowTheme.of(context).primaryBackground,
-                            icon: Icon(
-                              Icons.add,
-                              color: FlutterFlowTheme.of(context).secondaryText,
-                              size: 24.0,
+                            FlutterFlowIconButton(
+                              borderColor:
+                                  FlutterFlowTheme.of(context).secondaryText,
+                              borderRadius: 68.0,
+                              buttonSize: 40.0,
+                              fillColor: FlutterFlowTheme.of(context)
+                                  .primaryBackground,
+                              icon: Icon(
+                                Icons.add,
+                                color:
+                                    FlutterFlowTheme.of(context).secondaryText,
+                                size: 24.0,
+                              ),
+                              onPressed: () {
+                                print('IconButton pressed ...');
+                              },
                             ),
-                            onPressed: () async {
-                              final selectedMedia =
-                                  await selectMediaWithSourceBottomSheet(
-                                context: context,
-                                storageFolderPath: 'users/${currentUserUid}',
-                                maxWidth: 600.00,
-                                maxHeight: 600.00,
-                                imageQuality: 70,
-                                allowPhoto: true,
-                              );
-                              if (selectedMedia != null &&
-                                  selectedMedia.every((m) => validateFileFormat(
-                                      m.storagePath, context))) {
-                                safeSetState(() => _model
-                                    .isDataUploading_userAvatarIcon = true);
-                                var selectedUploadedFiles = <FFUploadedFile>[];
-
-                                var downloadUrls = <String>[];
-                                try {
-                                  selectedUploadedFiles = selectedMedia
-                                      .map((m) => FFUploadedFile(
-                                            name: m.storagePath.split('/').last,
-                                            bytes: m.bytes,
-                                            height: m.dimensions?.height,
-                                            width: m.dimensions?.width,
-                                            blurHash: m.blurHash,
-                                            originalFilename:
-                                                m.originalFilename,
-                                          ))
-                                      .toList();
-
-                                  downloadUrls =
-                                      await uploadSupabaseStorageFiles(
-                                    bucketName: 'user_avatars',
-                                    selectedFiles: selectedMedia,
-                                  );
-                                } finally {
-                                  _model.isDataUploading_userAvatarIcon = false;
-                                }
-                                if (selectedUploadedFiles.length ==
-                                        selectedMedia.length &&
-                                    downloadUrls.length ==
-                                        selectedMedia.length) {
-                                  safeSetState(() {
-                                    _model.uploadedLocalFile_userAvatarIcon =
-                                        selectedUploadedFiles.first;
-                                    _model.uploadedFileUrl_userAvatarIcon =
-                                        downloadUrls.first;
-                                  });
-                                } else {
-                                  safeSetState(() {});
-                                  return;
-                                }
-                              }
-
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    'Profile image successfully set!',
-                                    style: TextStyle(
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryText,
-                                    ),
-                                  ),
-                                  duration: Duration(milliseconds: 4000),
-                                  backgroundColor:
-                                      FlutterFlowTheme.of(context).secondary,
-                                ),
-                              );
-                            },
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                     Form(
@@ -563,6 +495,35 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                     ),
                     FFButtonWidget(
                       onPressed: () async {
+                        _model.onboardingUserProfile =
+                            await UserProfileTable().queryRows(
+                          queryFn: (q) => q.eqOrNull(
+                            'user_id',
+                            currentUserUid,
+                          ),
+                        );
+                        if (_model.onboardingUserProfile
+                                    ?.elementAtOrNull(0)
+                                    ?.userName ==
+                                null ||
+                            _model.onboardingUserProfile
+                                    ?.elementAtOrNull(0)
+                                    ?.userName ==
+                                '') {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Please enter a username to continue.',
+                                style: TextStyle(
+                                  color: FlutterFlowTheme.of(context).primary,
+                                ),
+                              ),
+                              duration: Duration(milliseconds: 4000),
+                              backgroundColor:
+                                  FlutterFlowTheme.of(context).secondary,
+                            ),
+                          );
+                        }
                         await UserProfileTable().update(
                           data: {
                             'user_name':
@@ -570,7 +531,7 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                             'user_birthday':
                                 supaSerialize<DateTime>(_model.datePicked),
                             'user_avatar': _model.uploadedFileUrl_userAvatar,
-                            'onboardingComplete': true,
+                            'onboarding_complete': true,
                           },
                           matchingRows: (rows) => rows.eqOrNull(
                             'user_id',
@@ -579,6 +540,8 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                         );
 
                         context.goNamed(HomeWidget.routeName);
+
+                        safeSetState(() {});
                       },
                       text: 'Continue to GrocerNow',
                       icon: Icon(

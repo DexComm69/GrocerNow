@@ -51,7 +51,7 @@ class UserProfileRow extends SupabaseDataRow {
   set userBirthday(DateTime? value) =>
       setField<DateTime>('user_birthday', value);
 
-  bool? get onboardingComplete => getField<bool>('onboardingComplete');
+  bool? get onboardingComplete => getField<bool>('onboarding_complete');
   set onboardingComplete(bool? value) =>
-      setField<bool>('onboardingComplete', value);
+      setField<bool>('onboarding_complete', value);
 }

@@ -6,6 +6,8 @@ import 'package:provider/provider.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
+import '/main.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
 import '/index.dart';
@@ -76,13 +78,13 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
       errorBuilder: (context, state) =>
-          appStateNotifier.loggedIn ? LoadingWidget() : WelcomeWidget(),
+          appStateNotifier.loggedIn ? NavBarPage() : WelcomeWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
           builder: (context, _) =>
-              appStateNotifier.loggedIn ? LoadingWidget() : WelcomeWidget(),
+              appStateNotifier.loggedIn ? NavBarPage() : WelcomeWidget(),
         ),
         FFRoute(
           name: LoginWidget.routeName,
@@ -112,7 +114,8 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: HomeWidget.routeName,
           path: HomeWidget.routePath,
-          builder: (context, params) => HomeWidget(),
+          builder: (context, params) =>
+              params.isEmpty ? NavBarPage(initialPage: 'home') : HomeWidget(),
         ),
         FFRoute(
           name: LoadingWidget.routeName,
@@ -123,6 +126,26 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: WelcomeWidget.routeName,
           path: WelcomeWidget.routePath,
           builder: (context, params) => WelcomeWidget(),
+        ),
+        FFRoute(
+          name: BrowseWidget.routeName,
+          path: BrowseWidget.routePath,
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'browse')
+              : BrowseWidget(),
+        ),
+        FFRoute(
+          name: CartWidget.routeName,
+          path: CartWidget.routePath,
+          builder: (context, params) =>
+              params.isEmpty ? NavBarPage(initialPage: 'cart') : CartWidget(),
+        ),
+        FFRoute(
+          name: ProfileWidget.routeName,
+          path: ProfileWidget.routePath,
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'profile')
+              : ProfileWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -307,7 +330,7 @@ class FFRoute {
           final child = appStateNotifier.loading
               ? Center(
                   child: LinearProgressIndicator(
-                    color: Color(0xFF1F9041),
+                    color: FlutterFlowTheme.of(context).primary,
                   ),
                 )
               : page;

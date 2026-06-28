@@ -1,3 +1,4 @@
+import '/backend/supabase/supabase.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
 import 'onboarding_widget.dart' show OnboardingWidget;
@@ -12,16 +13,13 @@ class OnboardingModel extends FlutterFlowModel<OnboardingWidget> {
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
   String uploadedFileUrl_userAvatar = '';
 
-  bool isDataUploading_userAvatarIcon = false;
-  FFUploadedFile uploadedLocalFile_userAvatarIcon =
-      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
-  String uploadedFileUrl_userAvatarIcon = '';
-
   // State field(s) for usernameField widget.
   FocusNode? usernameFieldFocusNode;
   TextEditingController? usernameFieldTextController;
   String? Function(BuildContext, String?)? usernameFieldTextControllerValidator;
   DateTime? datePicked;
+  // Stores action output result for [Backend Call - Query Rows] action in continueButton widget.
+  List<UserProfileRow>? onboardingUserProfile;
 
   @override
   void initState(BuildContext context) {}

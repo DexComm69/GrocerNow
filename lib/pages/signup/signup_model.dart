@@ -1,3 +1,4 @@
+import '/backend/supabase/supabase.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
 import 'signup_widget.dart' show SignupWidget;
@@ -85,6 +86,9 @@ class SignupModel extends FlutterFlowModel<SignupWidget> {
 
     return null;
   }
+
+  // Stores action output result for [Backend Call - Insert Row] action in signupButton widget.
+  UserProfileRow? insertResult;
 
   @override
   void initState(BuildContext context) {
